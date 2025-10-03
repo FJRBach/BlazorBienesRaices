@@ -1,0 +1,67 @@
+﻿@page "/categorias"
+@using BlazorBienesRaices.Models.DTO
+@using BlazorBienesRaices.Repository.IRepository
+@inject ICategoriaRepository CategoriaRepository
+<h1 class="text-center"Categorias</h1>
+
+<div class="card">
+	<div class="card-header">
+		<div class="row">
+			<div class="col-7">
+				<h4 class="card-title text-dark">Lista de categorías</h4>
+			</div>
+			<div class="col-3 offset-2">
+				<NavLink href="crear-categoria" class="btn btn-primary"> <i class="bi bi-plus-circle-fill"></i>&nbsp; Nueva Categoría></NavLink>
+			</div>
+		</div>
+	</div>
+	<div class="card-body">
+		<table class="table table-bordered table-hover">
+			<thead>
+				<tr>
+					<th>Número de registro</th>
+					<th>Nombre</th>
+					<th>Descripción</th>
+					<th>Acciones</th>
+				</tr>
+			</thead>
+			<tbody>
+				@if (categoriaDTO.Count() > 0)
+				{
+					foreach (var categoria in categoriaDTO)
+					{
+						<tr>
+							<td>@categoria.Id</td>
+							<td>@categoria.NombreCategoria</td>
+							<td>@categoria.Descripcion</td>
+							<td>
+							<NavLink href="@($"editar-categoria/{categoria.Id}")" class="btn btn-success"> <i class="bi bi-gear-fill"></i>&nbsp; Editar Categoría></NavLink>
+								<button class="btn btn-danger" @onclick="()=>ManageOnBorrar(categoria.Id)"> <i class="bi bi-gear-fill"></i>&nbsp; Eliminar Categoría</button>
+							</td>
+						</tr>
+					}
+				}
+				else{
+					<tr>
+						<td colspan="5">No hay registros</td>
+					</tr>
+				}
+			</tbody>
+		</table>
+	</div>
+</div>
+
+@code 
+{
+	private IEnumerable<CategoriaDTO> categoriaDTO { get; set; } = new List<CategoriaDTO>();
+
+	protected override async Task OnInitializedAsync()
+	{
+		categoriaDTO = await CategoriaRepository.GetAllCategorias();
+	}
+
+	private async Task ManageOnBorrar(int categoriaId)
+	{
+
+	}
+}

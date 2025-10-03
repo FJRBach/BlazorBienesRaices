@@ -1,0 +1,100 @@
+﻿@page "/editar-categoria/{Id:int}"
+@using BlazorBienesRaices.Models.DTO
+@using BlazorBienesRaices.Repository.IRepository
+@inject ICategoriaRepository CategoriaRepository
+@inject NavigationManager navigationManager
+@inject IJSRuntime JsRuntime
+<h1>Editar Categoria</h1>
+<div class="card">
+	<div class="card-header">
+		<div class="row">
+			<div class="col-7">
+				<h2 class="card-title text-dark">Editar categoría existente</h2>
+			</div>
+		</div>
+	</div>
+	<div class="card-body">
+		<EditForm Model="categoriaDTO" OnValidSubmit="@( () => ManageOnUpdateCategoria())">
+			<DataAnnotationsValidator></DataAnnotationsValidator>
+			<ValidationSummary></ValidationSummary>
+			<div class="container">
+				<div class="form-group">
+					<div class="row">
+						<div class="col-2">
+							<label>Nombre</label>
+							<div class="col-xl-12">
+								<InputText @bind-Value="categoriaDTO.NombreCategoria" class="form-control" placeholder="Ingresa el nombre de la categoría"></InputText>
+								<ValidationMessage For="() => categoriaDTO.NombreCategoria"></ValidationMessage>
+							</div>
+						</div>
+					</div>
+				</div>
+				<br />
+
+				<div class="form-group">
+					<div class="row">
+						<div class="col-2">
+							<label>Nombre</label>
+							<div class="col-6">
+								<InputText @bind-Value="categoriaDTO.Descripcion" class="form-control" placeholder="Ingresa la descripción de la categoría"></InputText>
+								<ValidationMessage For="() => categoriaDTO.Descripcion"></ValidationMessage>
+							</div>
+						</div>
+					</div>
+				</div>
+				<br />
+
+				<div class="form-group">
+					<div class="row">
+						<div class="col-2">
+							<button type="submit" class="btn btn-success"><i class="bi bi-gear-fill"></i>&nbsp; Guardar Categoría</button>
+						</div>
+						<div class="col-6">
+							<NavLink href="crear-categoria" class="btn btn-secondary"> <i class="bi bi-arrow-left-circle-fill"></i>&nbsp; Volver a página anterior></NavLink>
+						</div>
+					</div>
+				</div>
+
+
+			</div>
+		</EditForm>
+	</div>
+
+</div>
+
+@code
+{
+	[Parameter]
+	public int? Id { get; set; }
+	private CategoriaDTO categoriaDTO { get; set; } = new CategoriaDTO();
+
+	protected override async Task OnInitializedAsync()
+	{
+		if (Id != null)
+		{
+			categoriaDTO = await CategoriaRepository.GetCategoria(Id.Value);
+		}
+	}
+
+	private async Task ManageOnUpdateCategoria()
+	{
+		try
+		{
+			var nombrecategoria = await CategoriaRepository.ExisteCategoria(categoriaDTO.NombreCategoria);
+			if (nombrecategoria != null)
+			{
+				await JsRuntime.ToastrError("El nombre de la categoría ya existe");
+				return;
+			}
+
+			var updateCategoria = await CategoriaRepository.ActualizarCategoria(categoriaDTO.Id, categoriaDTO);
+			await JsRuntime.ToastrSuccess("Categoría actualizada correctamente");
+			navigationManager.NavigateTo("categorias");
+		}
+		catch (Exception ex)
+		{
+			
+			return;
+		}
+	}
+}

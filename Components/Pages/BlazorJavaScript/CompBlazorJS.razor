@@ -1,0 +1,83 @@
+﻿@page "/blazor-js"
+@inject IJSRuntime JsRuntime
+<h3>CompBlazorJS</h3>
+
+<p>Se utiliza la técnica de Extension Method con JsRuntime <strong>(usa el componente de IJsHelper)</strong></p>
+
+<div class="row mt-4">
+	<div class="col-4">
+		<button class="btn btn-secondary" @onclick="(() => DemoConfirmacion(MensajeConfirmacion))">
+			Demo botón para Confirmar
+		</button>
+	</div>
+</div>
+
+<div class="row mt-4">
+	<div class="col-4">
+		<button class="btn btn-success" @onclick="DemoSuccess">
+			Demo Toastr Success
+		</button>
+		<button class="btn btn-danger" @onclick="DemoError">
+			Demo Toastr Error
+		</button>
+	</div>
+</div>
+
+<div class="row">
+	<div class="col-4">
+		@if (ConfirmarResultado)
+		{
+			<p>Confirmación hecha!</p>
+		}
+		else
+		{
+			<p>Confirmación pendinte.</p>
+		}
+	</div>
+</div>
+<br />
+
+
+<div class="row mt-4">
+	<div class="col-4">
+		<button class="btn btn-success" @onclick="DemoSuccessSwal">
+			Demo Swal Success
+		</button>
+		<button class="btn btn-danger" @onclick="DemoErrorSwal">
+			Demo Swal Error
+		</button>
+	</div>
+</div>
+
+
+@code {
+	private string MensajeConfirmacion = "Está seguro de dar clic?";
+	private bool ConfirmarResultado { get; set; }
+	private async Task DemoConfirmacion(string mensaje)
+	{
+		ConfirmarResultado = await JsRuntime.InvokeAsync<bool>("confirm", mensaje);
+	}
+
+	/* Method to Toastr*/
+	private async Task DemoSuccess()
+	{
+		await JsRuntime.ToastrSuccess("¡Tarea completada!");
+	}
+
+	private async Task DemoError()
+	{
+		await JsRuntime.ToastrError("Error en tarea!");
+	}
+
+
+	/* Method to Sweet Alert*/
+	private async Task DemoSuccessSwal()
+	{
+		await JsRuntime.InvokeVoidAsync("ShowSwal", "success", "¡Tarea completada!");
+	}
+
+	private async Task DemoErrorSwal()
+	{
+		await JsRuntime.InvokeVoidAsync("ShowSwal", "error", "Error durante la ejecución");
+	}
+}

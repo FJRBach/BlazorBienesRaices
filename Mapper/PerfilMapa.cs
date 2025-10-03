@@ -1,0 +1,16 @@
+﻿using AutoMapper;
+using BlazorBienesRaices.Models;
+using BlazorBienesRaices.Models.DTO;
+
+namespace BlazorBienesRaices.Mapper
+{
+    public class PerfilMapa: Profile
+    {
+        public PerfilMapa()
+        {
+            CreateMap<CategoriaDTO, Categoria>();
+            CreateMap<Categoria, CategoriaDTO>();
+        }
+    }
+}
+ 
