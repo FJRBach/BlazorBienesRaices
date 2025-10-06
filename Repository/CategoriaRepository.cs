@@ -109,5 +109,21 @@ namespace BlazorBienesRaices.Repository
                 return null;
             }
         }
+
+        public async Task<IEnumerable<DropDownCategoriaDTO>> GetDropDownCategoria()
+        {
+            try
+            {
+                IEnumerable<DropDownCategoriaDTO> dropDownCategoriasDTO =
+                    _mapper.Map<IEnumerable<Categoria>, IEnumerable<DropDownCategoriaDTO>>(_bd.Categoria);
+                return (dropDownCategoriasDTO);
+
+            }
+            catch (Exception ex)
+            {
+
+                return null;
+            }
+        }
     }
 }
