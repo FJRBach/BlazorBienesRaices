@@ -28,6 +28,7 @@ namespace BlazorBienesRaices.Models
         public int CategoriaId {  get; set; }
         [ForeignKey("CategoriaId")] 
         public virtual Categoria Categoria { get; set; }
-        
+     
+        public virtual ICollection<ImagenPropiedad> ImagenPropiedad { get; set; }
     }
 }

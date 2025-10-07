@@ -3,6 +3,6 @@
     public class DropDownCategoriaDTO
     {
         public int Id { get; set; }
-        public string NombrePropiedad { get; set;  }
+        public string NombreCategoria { get; set;  }
     }
 }

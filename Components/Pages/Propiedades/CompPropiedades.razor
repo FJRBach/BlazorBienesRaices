@@ -30,6 +30,7 @@
 					<th>Parqueadero</th>
 					<th>Precio</th>
 					<th>Activo</th>
+					<th>Categoría</th>
 					<th>Acciones</th>
 				</tr>
 			</thead>
@@ -48,8 +49,9 @@
 							<td>@propiedad.Parqueadero</td>
 							<td>@propiedad.Precio</td>
 							<td>@propiedad.Activo</td>
+							<td>@propiedad</td>
 							<td>
-								<NavLink href="@($"editar-propiedad/{propiedad.Id}")" class="btn btn-success"> <i class="bi bi-gear-fill"></i>&nbsp; Editar Propiedad></NavLink>
+								<NavLink href="@($"editar-propiedad/{propiedad.Id}")" class="btn btn-success"> <i class="bi bi-gear-fill"></i>&nbsp; Editar Propiedad</NavLink>
 								<button class="btn btn-danger" @onclick="()=>ManageOnBorrar(propiedad.Id)"> <i class="bi bi-gear-fill"></i>&nbsp; Eliminar Propiedad</button>
 							</td>
 						</tr>

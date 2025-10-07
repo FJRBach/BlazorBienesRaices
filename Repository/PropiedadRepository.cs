@@ -81,17 +81,32 @@ namespace BlazorBienesRaices.Repository
 
         public async Task<IEnumerable<PropiedadDTO>> GetAllPropiedades()
         {
+            // VERSION 1. Sin pasar lista con relaciones
+            //try
+            //{
+            //    IEnumerable<PropiedadDTO> propiedadesDTO =
+            //        _mapper.Map<IEnumerable<Propiedad>, IEnumerable<PropiedadDTO>>(_bd.Propiedad);
+            //    return (propiedadesDTO);
+            //}
+            //catch (Exception ex)
+            //{
+
+            //    return null;
+            //}
+
+            //VERSION 2 (Permite enviar la lista de img a la relación)
             try
             {
-                IEnumerable<PropiedadDTO> propiedadesDTO =
-                    _mapper.Map<IEnumerable<Propiedad>, IEnumerable<PropiedadDTO>>(_bd.Propiedad);
-                return (propiedadesDTO);
+                IEnumerable<PropiedadDTO> propiedadDTO = 
+                    _mapper.Map<IEnumerable<Propiedad>, IEnumerable<PropiedadDTO>>
+                    (_bd.Propiedad.Include(x => x.ImagenPropiedad).Include(c => c.Categoria));
+                return propiedadDTO;
             }
             catch (Exception ex)
             {
-
                 return null;
             }
+
         }
 
         public async Task<PropiedadDTO> GetPropiedad(int propiedadId)

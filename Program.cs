@@ -3,6 +3,7 @@ using BlazorBienesRaices.Components.Account;
 using BlazorBienesRaices.Data;
 using BlazorBienesRaices.Repository;
 using BlazorBienesRaices.Repository.IRepository;
+using BlazorBienesRaices.Services;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -42,6 +43,8 @@ builder.Services.AddSingleton<IEmailSender<ApplicationUser>, IdentityNoOpEmailSe
 // Add Services
 builder.Services.AddScoped<ICategoriaRepository, CategoriaRepository>();
 builder.Services.AddScoped<IPropiedadRepository, PropiedadRepository>();
+builder.Services.AddScoped<IImagenPropiedadImagenRepository, ImagenPropiedadRepository>();
+builder.Services.AddScoped<ISubidaFile, SubidaFile>();
 
 var app = builder.Build();
 

@@ -15,6 +15,6 @@ namespace BlazorBienesRaices.Repository.IRepository
 
        public Task<int> BorrarCategoria(int categoriaId);
 
-        public Task<IEnumerable<DropDownCategoriaDTO>> GetDropDownCategoria();
+       public Task<IEnumerable<DropDownCategoriaDTO>> GetDropDownCategoria();
     }
 }

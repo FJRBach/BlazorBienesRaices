@@ -49,6 +49,27 @@ namespace BlazorBienesRaices.Migrations
                     b.ToTable("Categoria");
                 });
 
+            modelBuilder.Entity("BlazorBienesRaices.Models.ImagenPropiedad", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("PropiedadId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("UrlImagenPropiedad")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PropiedadId");
+
+                    b.ToTable("ImagenPropiedad");
+                });
+
             modelBuilder.Entity("BlazorBienesRaices.Models.Propiedad", b =>
                 {
                     b.Property<int>("Id")
@@ -294,6 +315,17 @@ namespace BlazorBienesRaices.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("BlazorBienesRaices.Models.ImagenPropiedad", b =>
+                {
+                    b.HasOne("BlazorBienesRaices.Models.Propiedad", "Propiedad")
+                        .WithMany("ImagenPropiedad")
+                        .HasForeignKey("PropiedadId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Propiedad");
+                });
+
             modelBuilder.Entity("BlazorBienesRaices.Models.Propiedad", b =>
                 {
                     b.HasOne("BlazorBienesRaices.Models.Categoria", "Categoria")
@@ -359,6 +391,11 @@ namespace BlazorBienesRaices.Migrations
             modelBuilder.Entity("BlazorBienesRaices.Models.Categoria", b =>
                 {
                     b.Navigation("Propiedads");
+                });
+
+            modelBuilder.Entity("BlazorBienesRaices.Models.Propiedad", b =>
+                {
+                    b.Navigation("ImagenPropiedad");
                 });
 #pragma warning restore 612, 618
         }
